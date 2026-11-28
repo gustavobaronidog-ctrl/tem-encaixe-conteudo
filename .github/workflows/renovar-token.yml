@@ -1,0 +1,24 @@
+name: renovar-token
+on:
+  schedule:
+    - cron: "17 12 */20 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests cryptography
+      - run: |
+          git config user.name "robo"
+          git config user.email "robo@users.noreply.github.com"
+      - run: python renovar.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
