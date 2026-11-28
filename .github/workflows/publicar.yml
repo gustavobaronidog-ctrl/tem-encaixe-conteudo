@@ -1,22 +1,22 @@
 name: publicar
 on:
   schedule:
-    - cron: "*/10 10-23,0-1 * * *"
+    - cron: "17,47 10-23,0-1 * * *"   # reserva: UTC = 7h a 22h de Brasilia
   workflow_dispatch:
 concurrency:
   group: publicar
   cancel-in-progress: false
 permissions:
   contents: write
+  actions: write
 jobs:
   maestro:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+        with: { python-version: "3.12" }
       - run: pip install requests cryptography
       - run: |
           git config user.name "robo"
@@ -26,3 +26,10 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+      - name: ligar a proxima rodada (plantao)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(date -u +%H)
+          if [ "$H" -ge 10 ] || [ "$H" -le 0 ]; then gh workflow run publicar.yml; fi
