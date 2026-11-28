@@ -23,11 +23,11 @@ def token():
             return _fernet().decrypt(open("token.enc", "rb").read()).decode()
         except Exception:
             pass
-    return os.environ["IG_TOKEN"]
+    return "".join(os.environ["IG_TOKEN"].split())
 
 
 def user_id():
-    return os.environ["IG_USER_ID"]
+    return "".join(os.environ["IG_USER_ID"].split())
 
 
 def _post(path, **dados):
