@@ -1,7 +1,7 @@
 """Publicacao no Instagram (API oficial, login do Instagram). Sem dependencias alem de requests/cryptography."""
 import os, time, json, base64, hashlib, requests
 
-GRAPH = "https://graph.instagram.com/v21.0"
+GRAPH = "https://graph.facebook.com/v21.0"
 REPO = os.environ.get("GITHUB_REPOSITORY", "gustavobaronidog-ctrl/tem-encaixe-conteudo")
 RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
 
