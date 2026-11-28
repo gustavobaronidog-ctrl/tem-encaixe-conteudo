@@ -28,6 +28,9 @@ def gravar_no_github(arquivos, msg):
 
 
 def main():
+    if not os.environ.get("IG_TOKEN") or not os.environ.get("IG_USER_ID"):
+        print("Segredos do Instagram ainda nao configurados (IG_TOKEN, IG_USER_ID). Nada publicado.")
+        return
     agora = dt.datetime.now(BRT)
     hoje = agora.strftime("%Y-%m-%d")
     if not (7 <= agora.hour < 22):
