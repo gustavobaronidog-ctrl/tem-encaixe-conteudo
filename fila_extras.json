@@ -1,1 +1,14 @@
-[]
+[
+ {
+  "video": "41-aguarde-nao-espera.mp4",
+  "legenda": "A mensagem automática de 'aguarde' não segura cliente que quer marcar agora. Ele quer o horário na hora. @temencaixe"
+ },
+ {
+  "video": "42-horario-vago-hoje.mp4",
+  "legenda": "Cliente querendo agendar hoje e você com horário vago: o link resolve na hora. @temencaixe"
+ },
+ {
+  "video": "43-cliente-sumiu-radar.mp4",
+  "legenda": "O cliente que sumiu aparece no radar do app e você chama antes de ele ir para outro. @temencaixe"
+ }
+]
