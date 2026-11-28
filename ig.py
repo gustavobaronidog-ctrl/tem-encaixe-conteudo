@@ -89,8 +89,7 @@ def publicar_reel(video, legenda):
 
 
 def renovar_token():
-    j = requests.get("https://graph.instagram.com/refresh_access_token",
-                     params={"grant_type": "ig_refresh_token", "access_token": token()}, timeout=60).json()
+    j = requests.get(GRAPH + "/oauth/access_token", params={"grant_type": "fb_exchange_token", "client_id": "970085075765951", "client_secret": os.environ["IG_APP_SECRET"].strip(), "fb_exchange_token": token()}, timeout=60).json()
     if "access_token" not in j:
         raise IGErro(f"renovar token: {j}")
     open("token.enc", "wb").write(_fernet().encrypt(j["access_token"].encode()))
