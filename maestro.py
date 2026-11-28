@@ -27,15 +27,15 @@ def gravar_no_github(arquivos, msg):
     raise SystemExit("nao consegui gravar o estado no GitHub")
 
 
-def main():
+def rodada():
     if not os.environ.get("IG_TOKEN") or not os.environ.get("IG_USER_ID"):
         print("Segredos do Instagram ainda nao configurados (IG_TOKEN, IG_USER_ID). Nada publicado.")
-        return
+        return []
     agora = dt.datetime.now(BRT)
     hoje = agora.strftime("%Y-%m-%d")
     if not (7 <= agora.hour < 22):
         print("fora da janela 7h-22h")
-        return
+        return []
     hm = agora.strftime("%H:%M")
     erros = []
     for tipo, (ff, fe, horarios) in TIPOS.items():
@@ -63,8 +63,23 @@ def main():
         json.dump(est, open(fe, "w"), indent=1)
         gravar_no_github([fe], f"publicado {tipo} {est['proximo']}")
         print("publicado", tipo, pid)
-    if erros:
-        print("\n".join(erros))
+    return erros
+
+
+def main():
+    import time
+    fim = time.time() + 50 * 60
+    ultimos = []
+    while True:
+        ultimos = rodada()
+        for e in ultimos:
+            print(e)
+        agora = dt.datetime.now(BRT)
+        if time.time() + 300 > fim or not (7 <= agora.hour < 22):
+            break
+        time.sleep(300)
+    graves = [e for e in ultimos if "fila acabou" not in e]
+    if graves:
         print("SOLUCAO GERAL: abra o Instagram e veja se o post saiu. Se o erro fala de token, gere um novo (veja LEIA-ME.md).")
         sys.exit(1)
 
