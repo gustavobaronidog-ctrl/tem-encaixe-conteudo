@@ -1,0 +1,28 @@
+name: publicar
+on:
+  schedule:
+    - cron: "*/10 10-23,0-1 * * *"
+  workflow_dispatch:
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  maestro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests cryptography
+      - run: |
+          git config user.name "robo"
+          git config user.email "robo@users.noreply.github.com"
+      - run: python maestro.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_APP_SECRET: ${{ secrets.IG_APP_SECRET }}
